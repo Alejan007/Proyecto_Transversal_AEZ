@@ -1,3 +1,5 @@
+import "../styles/ProductCard.css";
+
 interface ProductCardProps {
     titulo: string;
     precio: number;
@@ -6,20 +8,28 @@ interface ProductCardProps {
 }
 
 function ProductCard({ titulo, precio, categoria, imagen }: ProductCardProps) {
+    // Renderizado condicional de etiqueta según el rango de precio del vehículo
+    const esGamaAlta = precio > 15000;
+
     return (
-        <div className="product-card">
-            <div className="contenedor-imagen">
+        <div className="tarjeta-coche">
+            {/* Contenedor superior con la foto del vehículo */}
+            <div className="tarjeta-coche-imagen">
                 <img src={imagen} alt={titulo} />
+                {esGamaAlta && (
+                    <span className="badge-coche badge-premium">Gama Alta</span>
+                )}
             </div>
 
-            <div className="product-info">
-                {precio > 50 && (
-                    <span className="etiqueta-premium">Vehículo / Recambio Premium</span>
-                )}
+            {/* Información del vehículo */}
+            <div className="tarjeta-coche-info">
+                <span className="categoria-coche">{categoria}</span>
+                <h3 className="titulo-coche">{titulo}</h3>
 
-                <h4 className="product-titulo">{titulo}</h4>
-                <p className="product-categoria">{categoria}</p>
-                <p className="product-precio">{precio} €</p>
+                <div className="tarjeta-coche-pie">
+                    <span className="precio-coche">{precio.toLocaleString("es-ES")} €</span>
+                    <button className="boton-detalle">Ver Detalle</button>
+                </div>
             </div>
         </div>
     );
