@@ -1,48 +1,87 @@
+/* Layout general */
 .app {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    background-color: #f4f6f8;
+    color: #1b232b;
 }
 
 .cuerpo {
     display: flex;
+    flex-direction: row;
     flex: 1;
 }
 
 .sidebar {
+    width: 220px;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    width: 12rem;
-    padding: 1rem;
-    background-color: #3f6177;
+    gap: 10px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
 }
 
 #panel_central {
     flex: 1;
-    padding: 1.5rem;
+    padding: 24px;
 }
 
-.boton-cargar {
-    margin-bottom: 1.2rem;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 6px;
-    background-color: #29465d;
-    color: white;
-    font-size: 0.95rem;
+/* ---------- Tema oscuro (Original del repositorio) ---------- */
+.app.oscuro {
+    background-color: #1b232b;
+    color: #f9fbfc;
 }
 
-.boton-cargar:hover {
-    background-color: #547991;
+.app.oscuro .cabecera {
+    background-color: #111a22;
 }
 
-.mensaje {
-    font-size: 1.1rem;
+.app.oscuro .sidebar {
+    background-color: #243746;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
+.app.oscuro .item-sidebar {
+    background-color: #1b2c39;
+    border-color: #4a6275;
+    color: #f9fbfc;
+}
+
+.app.oscuro .item-sidebar:hover {
+    background-color: #34536a;
+}
+
+.app.oscuro .item-sidebar.activo {
+    background-color: #f9fbfc;
+    color: #263b50;
+}
+
+.app.oscuro .buscador {
+    background-color: #243746;
+    color: #f9fbfc;
+    border-color: #4a6275;
+}
+
+.app.oscuro .tarjeta {
+    background-color: #2a3a47;
+    border-color: #4a6275;
+    color: #f9fbfc;
+}
+
+.app.oscuro .tarjeta.resuelta {
+    background-color: #1f3d2b;
+    border-color: #4caf7a;
+}
+
+/* ---------- Tema oscuro (.tarjeta) ---------- */
+.app.oscuro .tarjeta {
+    background-color: #2a3a47;
+    border: 1px solid #4a6275;
+    color: #f9fbfc;
+}
+
+.app.oscuro .tarjeta h3,
+.app.oscuro .tarjeta p {
+    color: #f9fbfc;
 }

@@ -1,18 +1,16 @@
 .item-sidebar {
-    height: 2.5rem;
-    border: 1px solid #7892a5;
+    padding: 10px 14px;
     border-radius: 6px;
-    background-color: #29465d;
-    color: white;
-    font-size: 0.95rem;
-}
-
-.item-sidebar:hover {
-    background-color: #547991;
+    border: 1px solid #b0c2d4;
+    background-color: #eaf0f6;
+    color: #1b232b;
+    cursor: pointer;
+    font-weight: 500;
+    text-align: left;
+    width: 100%;
 }
 
 .item-sidebar.activo {
-    background-color: white;
-    color: #263b50;
-    font-weight: bold;
+    background-color: #1b232b;
+    color: #ffffff;
 }

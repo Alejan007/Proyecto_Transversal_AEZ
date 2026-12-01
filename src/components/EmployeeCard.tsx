@@ -1,4 +1,5 @@
 import "../styles/EmployeeCard.css";
+
 interface EmployeeCardProps {
     nombre: string;
     email: string;
@@ -7,7 +8,7 @@ interface EmployeeCardProps {
 
 function EmployeeCard({ nombre, email, ciudad }: EmployeeCardProps) {
     return (
-        <div className="tarjeta-empleado">
+        <div className="tarjeta tarjeta-empleado">
             <h3>{nombre}</h3>
             <p>Email: {email}</p>
             <p>Ciudad: {ciudad}</p>
