@@ -15,22 +15,32 @@
 }
 
 /* Contenedor de la imagen */
-.tarjeta-coche-imagen {
+/* src/styles/ProductCard.css */
+
+/* src/styles/ProductCard.css */
+
+.tarjeta-coche-imagen,
+.contenedor-imagen {
     position: relative;
     width: 100%;
-    height: 160px;
+    height: 350px;
+    /* Incrementado de 240px a 350px */
     background-color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem;
+    padding: 1rem;
     box-sizing: border-box;
 }
 
-.tarjeta-coche-imagen img {
+.tarjeta-coche-imagen img,
+.contenedor-imagen img {
+    width: 100%;
+    height: 100%;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    /* Cambia a 'cover' si prefieres que la imagen ocupe todo el marco sin bordes vacíos */
 }
 
 /* Etiqueta / Badge */
