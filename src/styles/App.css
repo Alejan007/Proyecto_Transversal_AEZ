@@ -1,16 +1,17 @@
-/* Layout general */
 .app {
-    min-height: 100vh;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     background-color: #f4f6f8;
     color: #1b232b;
+    overflow: hidden;
 }
 
 .cuerpo {
     display: flex;
     flex-direction: row;
     flex: 1;
+    overflow: hidden;
 }
 
 .sidebar {
@@ -21,14 +22,28 @@
     padding: 20px;
     background-color: #ffffff;
     border-right: 1px solid #e2e8f0;
+    flex-shrink: 0;
 }
 
 #panel_central {
     flex: 1;
     padding: 24px;
+    /* El scroll ocurre ÚNICAMENTE dentro de este panel */
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-/* ---------- Tema oscuro (Original del repositorio) ---------- */
+.grid-tarjetas,
+.grid-inventario,
+.grid-personal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    padding-bottom: 2rem;
+}
+
+/* ---------- Tema oscuro ---------- */
 .app.oscuro {
     background-color: #1b232b;
     color: #f9fbfc;
@@ -65,18 +80,6 @@
 
 .app.oscuro .tarjeta {
     background-color: #2a3a47;
-    border-color: #4a6275;
-    color: #f9fbfc;
-}
-
-.app.oscuro .tarjeta.resuelta {
-    background-color: #1f3d2b;
-    border-color: #4caf7a;
-}
-
-/* ---------- Tema oscuro (.tarjeta) ---------- */
-.app.oscuro .tarjeta {
-    background-color: #2a3a47;
     border: 1px solid #4a6275;
     color: #f9fbfc;
 }
@@ -84,4 +87,9 @@
 .app.oscuro .tarjeta h3,
 .app.oscuro .tarjeta p {
     color: #f9fbfc;
+}
+
+.app.oscuro .tarjeta.resuelta {
+    background-color: #1f3d2b;
+    border-color: #4caf7a;
 }

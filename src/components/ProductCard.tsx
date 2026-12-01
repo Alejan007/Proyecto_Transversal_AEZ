@@ -1,19 +1,28 @@
-import "../styles/ProductCard.css";
-
 interface ProductCardProps {
     titulo: string;
     precio: number;
+    categoria: string;
     imagen: string;
 }
 
-function ProductCard({ titulo, precio, imagen }: ProductCardProps) {
+function ProductCard({ titulo, precio, categoria, imagen }: ProductCardProps) {
     return (
-        <div className="tarjeta-producto">
-            <img src={imagen} alt={titulo} className="imagen-producto" />
-            <h3>{titulo}</h3>
-            <p>{precio} $</p>
-        </div>
+        <div className="product-card">
+            <div className="contenedor-imagen">
+                <img src={imagen} alt={titulo} />
+            </div>
 
+            <div className="product-info">
+                {precio > 50 && (
+                    <span className="etiqueta-premium">Vehículo / Recambio Premium</span>
+                )}
+
+                <h4 className="product-titulo">{titulo}</h4>
+                <p className="product-categoria">{categoria}</p>
+                <p className="product-precio">{precio} €</p>
+            </div>
+        </div>
     );
 }
+
 export default ProductCard;

@@ -1,58 +1,68 @@
 import { useState, useEffect } from "react";
 import ProductCard from "../components/ProductCard";
+import "../styles/Inventario.css"
 
-interface Product {
+interface Producto {
     id: number;
     title: string;
     price: number;
-    image: string;
+    category: string;
+    thumbnail: string;
 }
 
-function Inventario() {
-    const [productos, setProductos] = useState<Product[]>([]);
-    const [cargando, setCargando] = useState<boolean>(false);
+interface InventarioProps {
+    busqueda?: string;
+}
 
-    const cargarDatos = async (signal?: AbortSignal) => {
-        setCargando(true);
-        try {
-            const respuesta = await fetch("https://fakestoreapi.com/products?limit=6", { signal });
-            if (!respuesta.ok) {
-                throw new Error(`Error en el servidor: ${respuesta.status}`);
-            }
-            const datos = await respuesta.json();
-            setProductos(datos);
-        } catch (error: unknown) {
-            if (error instanceof Error && error.name !== "AbortError") {
-                console.error("Error al cargar el inventario:", error.message);
-            }
-        } finally {
-            setCargando(false);
-        }
-    };
+function Inventario({ busqueda = "" }: InventarioProps) {
+    const [accesorios, setAccesorios] = useState<Producto[]>([]);
+    const [cargando, setCargando] = useState<boolean>(true);
 
     useEffect(() => {
-        const controller = new AbortController();
-        cargarDatos(controller.signal);
-
-        return () => controller.abort();
+        setCargando(true);
+        fetch("https://dummyjson.com/products/category/vehicle")
+            .then((res) => res.json())
+            .then((data) => {
+                // Validación de que la propiedad products es un array válido
+                if (data && Array.isArray(data.products)) {
+                    setAccesorios(data.products);
+                } else {
+                    setAccesorios([]);
+                }
+                setCargando(false);
+            })
+            .catch((error) => {
+                console.error("Error al cargar vehículos:", error);
+                setAccesorios([]);
+                setCargando(false);
+            });
     }, []);
 
-    return (
-        <>
-            <button className="boton-cargar" onClick={() => cargarDatos()}>
-                Recargar datos
-            </button>
+    // Filtrado seguro en tiempo real
+    const accesoriosFiltrados = accesorios.filter((a) =>
+        a.title?.toLowerCase().includes((busqueda || "").toLowerCase())
+    );
 
-            {cargando ? (
-                <p className="mensaje">Cargando datos del servidor…</p>
-            ) : (
-                <div className="grid">
-                    {productos.map((p) => (
-                        <ProductCard key={p.id} titulo={p.title} precio={p.price} imagen={p.image} />
-                    ))}
-                </div>
-            )}
-        </>
+    if (cargando) {
+        return <div className="mensaje-cargando">Cargando catálogo de vehículos...</div>;
+    }
+
+    if (accesoriosFiltrados.length === 0) {
+        return <div className="mensaje-cargando">No se encontraron vehículos.</div>;
+    }
+
+    return (
+        <div className="grid-inventario">
+            {accesoriosFiltrados.map((a) => (
+                <ProductCard
+                    key={a.id}
+                    titulo={a.title || "Vehículo"}
+                    precio={a.price || 0}
+                    categoria={a.category || "Coches"}
+                    imagen={a.thumbnail || ""}
+                />
+            ))}
+        </div>
     );
 }
 
