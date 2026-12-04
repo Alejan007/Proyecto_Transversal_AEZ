@@ -1,20 +1,7 @@
-/* src/styles/Inventario.css */
-
 .grid-inventario {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    /* 3 coches por fila */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.2rem;
-    padding: 0.5rem;
+    padding-bottom: 2rem;
     width: 100%;
-    box-sizing: border-box;
-}
-
-.mensaje-cargando {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    font-size: 1.1rem;
-    color: white;
 }
