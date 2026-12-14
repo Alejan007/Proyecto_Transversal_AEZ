@@ -3,8 +3,9 @@
     flex-direction: column;
     background-color: #ffffff;
     color: #1b232b;
-    border: 1px solid #d0d7de;
+    border: 1px solid #b8c4ce;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(27, 35, 43, 0.15);
     overflow: hidden;
 }
 

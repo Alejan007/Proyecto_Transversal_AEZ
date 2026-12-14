@@ -1,3 +1,5 @@
+import "../styles/ProductCard.css";
+
 const UMBRAL_PREMIUM = 40000; // € a partir de los cuales un coche se marca como premium
 
 interface ProductCardProps {
