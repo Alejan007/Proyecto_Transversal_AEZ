@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import EmployeeCard from "../components/EmployeeCard";
+import "../styles/Personal.css";
 
 interface Employee {
     id: number;
@@ -28,25 +29,14 @@ function Personal({ busqueda = "" }: PersonalProps) {
                 setEmpleados(data.users || []);
                 setCargando(false);
             })
-            .catch((error) => {
-                console.error("Error al cargar comerciales:", error);
-                setEmpleados([]);
-                setCargando(false);
-            });
+            .catch(() => setCargando(false));
     }, []);
 
-    const empleadosFiltrados = empleados.filter((emp) => {
-        const nombreCompleto = `${emp.firstName} ${emp.lastName}`.toLowerCase();
-        return nombreCompleto.includes((busqueda || "").toLowerCase());
-    });
+    const empleadosFiltrados = empleados.filter((emp) =>
+        `${emp.firstName} ${emp.lastName}`.toLowerCase().includes((busqueda || "").toLowerCase())
+    );
 
-    if (cargando) {
-        return <div className="mensaje-cargando">Cargando equipo comercial...</div>;
-    }
-
-    if (empleadosFiltrados.length === 0) {
-        return <div className="mensaje-cargando">No se encontraron comerciales.</div>;
-    }
+    if (cargando) return <p>Cargando...</p>;
 
     return (
         <div className="grid-personal">
