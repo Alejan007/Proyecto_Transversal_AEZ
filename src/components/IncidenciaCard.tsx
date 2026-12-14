@@ -7,7 +7,7 @@ interface IncidenciaCardProps {
     onCompletar: () => void;
 }
 
-function IncidenciaCard({ id, titulo, completada, onCompletar }: IncidenciaCardProps) {
+function IncidenciaCard({ id, titulo, completada }: IncidenciaCardProps) {
     return (
         <div className={`tarjeta-incidencia ${completada ? "resuelta" : "pendiente"}`}>
             <span className="insignia">
@@ -16,11 +16,7 @@ function IncidenciaCard({ id, titulo, completada, onCompletar }: IncidenciaCardP
             <p>
                 <strong>Solicitud #{id}</strong> · {titulo}
             </p>
-            {!completada && (
-                <button className="boton-accion" onClick={onCompletar}>
-                    Marcar como completada
-                </button>
-            )}
+
         </div>
     );
 }

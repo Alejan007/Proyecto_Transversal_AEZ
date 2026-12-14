@@ -14,15 +14,23 @@
     gap: 0.75rem;
 }
 
-.cabecera h1 {
-    margin: 0;
-    font-size: 1.4rem;
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 6rem;
+    /* <-- Subir de 4rem a 6rem */
+    padding: 0 1.5rem;
+    background-color: #263b50;
+    color: #f9fbfc;
 }
 
 .logo {
-    height: 4rem;
+    height: 10rem;
     width: auto;
     object-fit: contain;
+    border-radius: 6px;
+    /* Opcional: suaviza los bordes del cuadro azul marino */
 }
 
 .hora {
