@@ -1,9 +1,13 @@
 .tarjeta-incidencia {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: flex-start;
+    gap: 0.6rem;
     padding: 1rem;
-    border: 2px solid #bdcbd5;
+    background-color: #ffffff;
+    color: #1b232b;
+    border: 1px solid #d0d7de;
+    border-left-width: 6px;
     border-radius: 10px;
 }
 
@@ -11,14 +15,27 @@
     margin: 0;
 }
 
-.tarjeta-incidencia.resuelta {
-    background-color: lightgreen;
-    color: black;
-    border-color: green;
+.tarjeta-incidencia.pendiente {
+    border-left-color: #f59e0b;
 }
 
-.tarjeta-incidencia.pendiente {
-    background-color: lightcoral;
-    color: black;
-    border-color: red;
+.tarjeta-incidencia.resuelta {
+    border-left-color: #22c55e;
+}
+
+.insignia {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.pendiente .insignia {
+    background-color: #fff3cd;
+    color: #7a5200;
+}
+
+.resuelta .insignia {
+    background-color: #d4edda;
+    color: #14532d;
 }

@@ -34,15 +34,6 @@
     box-sizing: border-box;
 }
 
-.grid-tarjetas,
-.grid-inventario,
-.grid-personal {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-    padding-bottom: 2rem;
-}
-
 /* ---------- Tema oscuro ---------- */
 .app.oscuro {
     background-color: #1b232b;
@@ -92,4 +83,70 @@
 .app.oscuro .tarjeta.resuelta {
     background-color: #1f3d2b;
     border-color: #4caf7a;
+}
+
+.app.oscuro .selector {
+    background-color: #243746;
+    color: #f9fbfc;
+    border-color: #4a6275;
+}
+
+.app.oscuro .boton-cargar,
+.app.oscuro .boton-accion {
+    background-color: #34536a;
+    border-color: #4a6275;
+}
+
+.app.oscuro .boton-cargar:hover:not(:disabled),
+.app.oscuro .boton-accion:hover {
+    background-color: #46708f;
+}
+
+.app.oscuro .chip {
+    background-color: #1b2c39;
+    border-color: #4a6275;
+    color: #f9fbfc;
+}
+
+.app.oscuro .chip.activo {
+    background-color: #f9fbfc;
+    color: #263b50;
+}
+
+.app.oscuro .spinner {
+    border-color: #4a6275;
+    border-top-color: #f9fbfc;
+}
+
+.app.oscuro .mensaje-estado.error p {
+    color: #ffb4ab;
+}
+
+.app.oscuro .tarjeta-incidencia,
+.app.oscuro .product-card {
+    background-color: #2a3a47;
+    border-color: #4a6275;
+    color: #f9fbfc;
+}
+
+.app.oscuro .tarjeta-incidencia.pendiente {
+    border-left-color: #f59e0b;
+}
+
+.app.oscuro .tarjeta-incidencia.resuelta {
+    border-left-color: #4caf7a;
+}
+
+.app.oscuro .pendiente .insignia {
+    background-color: #4a3b12;
+    color: #ffe08a;
+}
+
+.app.oscuro .resuelta .insignia {
+    background-color: #1f3d2b;
+    color: #b7f0cc;
+}
+
+.app.oscuro .contenedor-imagen {
+    background-color: #1b2c39;
 }

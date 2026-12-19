@@ -4,14 +4,18 @@ interface EmployeeCardProps {
     nombre: string;
     email: string;
     ciudad: string;
+    imagen: string;
 }
 
-function EmployeeCard({ nombre, email, ciudad }: EmployeeCardProps) {
+function EmployeeCard({ nombre, email, ciudad, imagen }: EmployeeCardProps) {
     return (
-        <div className="tarjeta tarjeta-empleado">
-            <h3>{nombre}</h3>
-            <p>Email: {email}</p>
-            <p>Ciudad: {ciudad}</p>
+        <div className="employee-card tarjeta">
+            <div className="employee-cabecera">
+                <img src={imagen} alt={nombre} className="employee-avatar" />
+                <h3>{nombre}</h3>
+            </div>
+            <p><strong>Email:</strong> {email}</p>
+            <p><strong>Ciudad:</strong> {ciudad}</p>
         </div>
     );
 }
